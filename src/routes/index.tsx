@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Heart, MessageCircle, Share2, Plus, Users, Sparkles, Check, MapPin, Radio, X } from "lucide-react";
+import { Heart, MessageCircle, Share2, Plus, Users, Sparkles, Check, MapPin, Radio, X, BadgeCheck } from "lucide-react";
 import { toast } from "sonner";
 import { useEffect, useState } from "react";
 import { AppShell } from "../components/AppShell";
@@ -12,8 +12,8 @@ const suggestedCommunities = [
     gradient: "from-indigo-500/50 to-purple-500/40",
     icon: Sparkles,
     recentComments: [
-      { user: "miloo", text: "3am hits different when you're shipping ✨" },
-      { user: "venn", text: "playlist drop incoming" },
+      { user: "miloo", text: "3am hits different when you're shipping ✨", verified: true },
+      { user: "venn", text: "playlist drop incoming", verified: false },
     ],
   },
   {
@@ -23,8 +23,8 @@ const suggestedCommunities = [
     gradient: "from-fuchsia-500/50 to-pink-400/40",
     icon: Users,
     recentComments: [
-      { user: "ria.ux", text: "this gradient is unreal 🔥" },
-      { user: "kov", text: "what font is this?" },
+      { user: "ria.ux", text: "this gradient is unreal 🔥", verified: true },
+      { user: "kov", text: "what font is this?", verified: false },
     ],
   },
   {
@@ -34,8 +34,8 @@ const suggestedCommunities = [
     gradient: "from-cyan-500/50 to-teal-400/40",
     icon: Sparkles,
     recentComments: [
-      { user: "haru", text: "new mix just dropped 🎧" },
-      { user: "ode", text: "studying to this rn" },
+      { user: "haru", text: "new mix just dropped 🎧", verified: true },
+      { user: "ode", text: "studying to this rn", verified: false },
     ],
   },
   {
@@ -45,8 +45,8 @@ const suggestedCommunities = [
     gradient: "from-orange-500/50 to-amber-400/40",
     icon: Users,
     recentComments: [
-      { user: "sam", text: "launched v1 today 🚀" },
-      { user: "ace", text: "anyone using TanStack Start?" },
+      { user: "sam", text: "launched v1 today 🚀", verified: true },
+      { user: "ace", text: "anyone using TanStack Start?", verified: false },
     ],
   },
 ];
@@ -58,6 +58,7 @@ export const Route = createFileRoute("/")({
 const posts = [
   {
     user: "lunadrift",
+    verified: true,
     vibe: "Sunset coding session 🌇",
     body: "Built my first generative art piece tonight. Feeling the flow state.",
     likes: 248,
@@ -66,6 +67,7 @@ const posts = [
   },
   {
     user: "neonsamir",
+    verified: false,
     vibe: "Tokyo at 3am",
     body: "Found a tiny ramen spot off Shibuya. The broth changed me.",
     likes: 1204,
@@ -74,6 +76,7 @@ const posts = [
   },
   {
     user: "maya.codes",
+    verified: true,
     vibe: "Shipped 🚀",
     body: "Launched the beta to 50 friends. 12 bugs already. I love it here.",
     likes: 521,
@@ -222,8 +225,11 @@ function Home() {
 
                 <div className="mt-3 space-y-1.5 rounded-xl bg-black/15 p-2.5 backdrop-blur-md">
                   {c.recentComments.map((cm) => (
-                    <div key={cm.user} className="flex gap-1.5 text-[11px] leading-snug">
-                      <span className="font-semibold text-white/90">@{cm.user}</span>
+                    <div key={cm.user} className="flex items-center gap-1.5 text-[11px] leading-snug">
+                      <span className="flex items-center gap-0.5 font-semibold text-white/90">
+                        @{cm.user}
+                        {cm.verified && <BadgeCheck className="h-3 w-3 fill-sky-400 text-white" />}
+                      </span>
                       <span className="truncate text-white/70">{cm.text}</span>
                     </div>
                   ))}
@@ -266,7 +272,10 @@ function Home() {
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-full bg-white/30 backdrop-blur-md" />
               <div>
-                <p className="text-sm font-semibold">@{p.user}</p>
+                <p className="flex items-center gap-1 text-sm font-semibold">
+                  @{p.user}
+                  {p.verified && <BadgeCheck className="h-4 w-4 fill-sky-400 text-white" />}
+                </p>
                 <p className="text-xs text-white/70">{p.vibe}</p>
               </div>
             </div>
