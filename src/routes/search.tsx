@@ -81,8 +81,16 @@ function SearchPage() {
           WebkitBackdropFilter: "blur(24px) saturate(180%)",
         }}
       >
-        <div className="mb-4 flex items-center gap-2 text-xs uppercase tracking-widest text-white/70">
-          <SlidersHorizontal className="h-3.5 w-3.5" /> Search requirements
+        <div className="mb-4 flex items-center justify-between gap-2 text-xs uppercase tracking-widest text-white/70">
+          <span className="flex items-center gap-2">
+            <SlidersHorizontal className="h-3.5 w-3.5" /> Search requirements
+          </span>
+          <button
+            onClick={reset}
+            className="flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[10px] font-medium normal-case tracking-normal text-white/80 backdrop-blur-md transition hover:bg-white/20"
+          >
+            <RotateCcw className="h-3 w-3" /> Reset
+          </button>
         </div>
 
         {/* Gender */}
