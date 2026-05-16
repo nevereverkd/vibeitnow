@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Search as SearchIcon, TrendingUp, Users, SlidersHorizontal, BadgeCheck } from "lucide-react";
+import { Search as SearchIcon, TrendingUp, Users, SlidersHorizontal, BadgeCheck, RotateCcw, Send, Globe2 } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 import { AppShell } from "../components/AppShell";
 
 export const Route = createFileRoute("/search")({
@@ -19,12 +20,37 @@ const communities = [
 const genders = ["Anyone", "Female", "Male", "Non-binary"] as const;
 const interests = ["Music", "Fitness", "Art", "Startups", "Travel", "Gaming", "Food", "Coding"];
 
+const DEFAULTS = {
+  gender: "Anyone" as (typeof genders)[number],
+  ageRange: [18, 35] as [number, number],
+  distance: 15,
+  matchRate: 60,
+  interests: ["Music"],
+};
+
 function SearchPage() {
-  const [gender, setGender] = useState<(typeof genders)[number]>("Anyone");
-  const [ageRange, setAgeRange] = useState<[number, number]>([18, 35]);
-  const [distance, setDistance] = useState(15);
-  const [matchRate, setMatchRate] = useState(60);
-  const [selectedInterests, setSelectedInterests] = useState<string[]>(["Music"]);
+  const [gender, setGender] = useState<(typeof genders)[number]>(DEFAULTS.gender);
+  const [ageRange, setAgeRange] = useState<[number, number]>(DEFAULTS.ageRange);
+  const [distance, setDistance] = useState(DEFAULTS.distance);
+  const [matchRate, setMatchRate] = useState(DEFAULTS.matchRate);
+  const [selectedInterests, setSelectedInterests] = useState<string[]>(DEFAULTS.interests);
+  const [audience, setAudience] = useState<string>("Everyone");
+
+  const reset = () => {
+    setGender(DEFAULTS.gender);
+    setAgeRange(DEFAULTS.ageRange);
+    setDistance(DEFAULTS.distance);
+    setMatchRate(DEFAULTS.matchRate);
+    setSelectedInterests(DEFAULTS.interests);
+    toast("Filters reset to defaults");
+  };
+
+  const postRequirements = () => {
+    const where = audience === "Everyone" ? "Everyone" : `#${audience}`;
+    toast.success(`Requirements posted to ${where}`, {
+      description: `${gender} · ${ageRange[0]}–${ageRange[1]} · ${distance}km · ${matchRate}%+ match`,
+    });
+  };
 
   const toggleInterest = (i: string) =>
     setSelectedInterests((prev) =>
