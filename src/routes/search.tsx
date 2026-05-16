@@ -22,7 +22,7 @@ const interests = ["Music", "Fitness", "Art", "Startups", "Travel", "Gaming", "F
 
 const DEFAULTS = {
   gender: "Anyone" as (typeof genders)[number],
-  ageRange: [18, 35] as [number, number],
+  age: 28,
   distance: 15,
   matchRate: 60,
   interests: ["Music"],
@@ -30,7 +30,7 @@ const DEFAULTS = {
 
 function SearchPage() {
   const [gender, setGender] = useState<(typeof genders)[number]>(DEFAULTS.gender);
-  const [ageRange, setAgeRange] = useState<[number, number]>(DEFAULTS.ageRange);
+  const [age, setAge] = useState<number>(DEFAULTS.age);
   const [distance, setDistance] = useState(DEFAULTS.distance);
   const [matchRate, setMatchRate] = useState(DEFAULTS.matchRate);
   const [selectedInterests, setSelectedInterests] = useState<string[]>(DEFAULTS.interests);
@@ -38,7 +38,7 @@ function SearchPage() {
 
   const reset = () => {
     setGender(DEFAULTS.gender);
-    setAgeRange(DEFAULTS.ageRange);
+    setAge(DEFAULTS.age);
     setDistance(DEFAULTS.distance);
     setMatchRate(DEFAULTS.matchRate);
     setSelectedInterests(DEFAULTS.interests);
