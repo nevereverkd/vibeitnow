@@ -204,6 +204,46 @@ function SearchPage() {
             })}
           </div>
         </div>
+
+        {/* Post requirements */}
+        <div className="mt-5 border-t border-white/10 pt-4">
+          <p className="mb-2 text-[11px] uppercase tracking-wider text-white/50">Post to</p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={() => setAudience("Everyone")}
+              className={`flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium backdrop-blur-md transition ${
+                audience === "Everyone"
+                  ? "bg-white/90 text-black"
+                  : "border border-white/15 bg-white/10 text-white/80 hover:bg-white/20"
+              }`}
+            >
+              <Globe2 className="h-3 w-3" /> Everyone
+            </button>
+            {communities.map((c) => {
+              const active = audience === c.name;
+              return (
+                <button
+                  key={c.name}
+                  onClick={() => setAudience(c.name)}
+                  className={`rounded-full px-3 py-1.5 text-xs font-medium backdrop-blur-md transition ${
+                    active
+                      ? "bg-white/90 text-black"
+                      : "border border-white/15 bg-white/10 text-white/80 hover:bg-white/20"
+                  }`}
+                >
+                  #{c.name}
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            onClick={postRequirements}
+            className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-orange-400 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/30 transition hover:opacity-95"
+          >
+            <Send className="h-4 w-4" /> Post requirements
+          </button>
+        </div>
       </section>
 
       <div className="mb-4 flex items-center gap-2 text-xs uppercase tracking-widest text-white/60">
