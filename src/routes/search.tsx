@@ -22,7 +22,7 @@ const interests = ["Music", "Fitness", "Art", "Startups", "Travel", "Gaming", "F
 
 const DEFAULTS = {
   gender: "Anyone" as (typeof genders)[number],
-  ageRange: [18, 35] as [number, number],
+  age: 28,
   distance: 15,
   matchRate: 60,
   interests: ["Music"],
@@ -30,7 +30,7 @@ const DEFAULTS = {
 
 function SearchPage() {
   const [gender, setGender] = useState<(typeof genders)[number]>(DEFAULTS.gender);
-  const [ageRange, setAgeRange] = useState<[number, number]>(DEFAULTS.ageRange);
+  const [age, setAge] = useState<number>(DEFAULTS.age);
   const [distance, setDistance] = useState(DEFAULTS.distance);
   const [matchRate, setMatchRate] = useState(DEFAULTS.matchRate);
   const [selectedInterests, setSelectedInterests] = useState<string[]>(DEFAULTS.interests);
@@ -38,7 +38,7 @@ function SearchPage() {
 
   const reset = () => {
     setGender(DEFAULTS.gender);
-    setAgeRange(DEFAULTS.ageRange);
+    setAge(DEFAULTS.age);
     setDistance(DEFAULTS.distance);
     setMatchRate(DEFAULTS.matchRate);
     setSelectedInterests(DEFAULTS.interests);
@@ -48,7 +48,7 @@ function SearchPage() {
   const postRequirements = () => {
     const where = audience === "Everyone" ? "Everyone" : `#${audience}`;
     toast.success(`Requirements posted to ${where}`, {
-      description: `${gender} · ${ageRange[0]}–${ageRange[1]} · ${distance}km · ${matchRate}%+ match`,
+      description: `${gender} · age ${age} · ${distance}km · ${matchRate}%+ match`,
     });
   };
 
@@ -120,32 +120,16 @@ function SearchPage() {
         <div className="mb-4">
           <div className="mb-2 flex items-center justify-between">
             <p className="text-[11px] uppercase tracking-wider text-white/50">Age</p>
-            <p className="text-xs text-white/80">
-              {ageRange[0]} – {ageRange[1]}
-            </p>
+            <p className="text-xs font-medium text-white">{age}</p>
           </div>
-          <div className="flex items-center gap-3">
-            <input
-              type="range"
-              min={18}
-              max={65}
-              value={ageRange[0]}
-              onChange={(e) =>
-                setAgeRange([Math.min(+e.target.value, ageRange[1] - 1), ageRange[1]])
-              }
-              className="vibe-range flex-1"
-            />
-            <input
-              type="range"
-              min={18}
-              max={65}
-              value={ageRange[1]}
-              onChange={(e) =>
-                setAgeRange([ageRange[0], Math.max(+e.target.value, ageRange[0] + 1)])
-              }
-              className="vibe-range flex-1"
-            />
-          </div>
+          <input
+            type="range"
+            min={18}
+            max={65}
+            value={age}
+            onChange={(e) => setAge(+e.target.value)}
+            className="vibe-range w-full"
+          />
         </div>
 
         {/* Distance */}
