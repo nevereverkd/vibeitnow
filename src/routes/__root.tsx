@@ -73,14 +73,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Vibeverse — your feed of good energy" },
+      { title: "Vibeverse — Match your Vibe" },
       { name: "description", content: "Vibeverse is a social app for sharing vibes and joining communities." },
       { name: "author", content: "Vibeverse" },
-      { property: "og:title", content: "Vibeverse" },
-      { property: "og:description", content: "A social app for sharing vibes and joining communities." },
+      { property: "og:title", content: "Vibeverse — Match your Vibe" },
+      { property: "og:description", content: "Vibeverse is a social app for sharing vibes and joining communities." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "Vibeverse — Match your Vibe" },
+      { name: "twitter:description", content: "Vibeverse is a social app for sharing vibes and joining communities." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/080e09f6-c748-429d-8341-625d12b5829c/id-preview-f2b7259d--93145aab-1564-4c0a-8ac5-746f725a097a.lovable.app-1778907274403.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/080e09f6-c748-429d-8341-625d12b5829c/id-preview-f2b7259d--93145aab-1564-4c0a-8ac5-746f725a097a.lovable.app-1778907274403.png" },
     ],
     links: [
       {
