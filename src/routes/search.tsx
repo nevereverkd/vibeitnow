@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Search as SearchIcon, TrendingUp, Users } from "lucide-react";
+import { Search as SearchIcon, TrendingUp, Users, SlidersHorizontal, BadgeCheck } from "lucide-react";
+import { useState } from "react";
 import { AppShell } from "../components/AppShell";
 
 export const Route = createFileRoute("/search")({
@@ -7,15 +8,29 @@ export const Route = createFileRoute("/search")({
 });
 
 const communities = [
-  { name: "Lofi Coders", members: "12.4k", tag: "music" },
-  { name: "Midnight Runners", members: "8.1k", tag: "fitness" },
-  { name: "Pixel Garden", members: "23k", tag: "art" },
-  { name: "Founder Diaries", members: "5.7k", tag: "startups" },
-  { name: "Slow Travel", members: "31k", tag: "travel" },
-  { name: "Synth Heads", members: "9.3k", tag: "music" },
+  { name: "Lofi Coders", members: "12.4k", tag: "music", verified: true },
+  { name: "Midnight Runners", members: "8.1k", tag: "fitness", verified: false },
+  { name: "Pixel Garden", members: "23k", tag: "art", verified: true },
+  { name: "Founder Diaries", members: "5.7k", tag: "startups", verified: true },
+  { name: "Slow Travel", members: "31k", tag: "travel", verified: false },
+  { name: "Synth Heads", members: "9.3k", tag: "music", verified: false },
 ];
 
+const genders = ["Anyone", "Female", "Male", "Non-binary"] as const;
+const interests = ["Music", "Fitness", "Art", "Startups", "Travel", "Gaming", "Food", "Coding"];
+
 function SearchPage() {
+  const [gender, setGender] = useState<(typeof genders)[number]>("Anyone");
+  const [ageRange, setAgeRange] = useState<[number, number]>([18, 35]);
+  const [distance, setDistance] = useState(15);
+  const [matchRate, setMatchRate] = useState(60);
+  const [selectedInterests, setSelectedInterests] = useState<string[]>(["Music"]);
+
+  const toggleInterest = (i: string) =>
+    setSelectedInterests((prev) =>
+      prev.includes(i) ? prev.filter((x) => x !== i) : [...prev, i],
+    );
+
   return (
     <AppShell>
       <header className="mb-6">
@@ -32,6 +47,131 @@ function SearchPage() {
         />
       </div>
 
+      {/* Search requirements / filters */}
+      <section
+        className="mb-6 rounded-3xl border border-white/15 p-4 backdrop-blur-2xl"
+        style={{
+          background: "linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04))",
+          WebkitBackdropFilter: "blur(24px) saturate(180%)",
+        }}
+      >
+        <div className="mb-4 flex items-center gap-2 text-xs uppercase tracking-widest text-white/70">
+          <SlidersHorizontal className="h-3.5 w-3.5" /> Search requirements
+        </div>
+
+        {/* Gender */}
+        <div className="mb-4">
+          <p className="mb-2 text-[11px] uppercase tracking-wider text-white/50">Gender</p>
+          <div className="flex flex-wrap gap-2">
+            {genders.map((g) => {
+              const active = gender === g;
+              return (
+                <button
+                  key={g}
+                  onClick={() => setGender(g)}
+                  className={`rounded-full px-3 py-1.5 text-xs font-medium backdrop-blur-md transition ${
+                    active
+                      ? "bg-white/90 text-black"
+                      : "border border-white/15 bg-white/10 text-white/80 hover:bg-white/20"
+                  }`}
+                >
+                  {g}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Age */}
+        <div className="mb-4">
+          <div className="mb-2 flex items-center justify-between">
+            <p className="text-[11px] uppercase tracking-wider text-white/50">Age</p>
+            <p className="text-xs text-white/80">
+              {ageRange[0]} – {ageRange[1]}
+            </p>
+          </div>
+          <div className="flex items-center gap-3">
+            <input
+              type="range"
+              min={18}
+              max={65}
+              value={ageRange[0]}
+              onChange={(e) =>
+                setAgeRange([Math.min(+e.target.value, ageRange[1] - 1), ageRange[1]])
+              }
+              className="vibe-range flex-1"
+            />
+            <input
+              type="range"
+              min={18}
+              max={65}
+              value={ageRange[1]}
+              onChange={(e) =>
+                setAgeRange([ageRange[0], Math.max(+e.target.value, ageRange[0] + 1)])
+              }
+              className="vibe-range flex-1"
+            />
+          </div>
+        </div>
+
+        {/* Distance */}
+        <div className="mb-4">
+          <div className="mb-2 flex items-center justify-between">
+            <p className="text-[11px] uppercase tracking-wider text-white/50">Distance</p>
+            <p className="text-xs text-white/80">{distance} km</p>
+          </div>
+          <input
+            type="range"
+            min={1}
+            max={100}
+            value={distance}
+            onChange={(e) => setDistance(+e.target.value)}
+            className="vibe-range w-full"
+          />
+        </div>
+
+        {/* Match rate */}
+        <div className="mb-4">
+          <div className="mb-2 flex items-center justify-between">
+            <p className="text-[11px] uppercase tracking-wider text-white/50">
+              Interest matching rate
+            </p>
+            <p className="text-xs text-white/80">{matchRate}%+</p>
+          </div>
+          <input
+            type="range"
+            min={0}
+            max={100}
+            value={matchRate}
+            onChange={(e) => setMatchRate(+e.target.value)}
+            className="vibe-range w-full"
+          />
+        </div>
+
+        {/* Interests */}
+        <div>
+          <p className="mb-2 text-[11px] uppercase tracking-wider text-white/50">Interests</p>
+          <div className="flex flex-wrap gap-2">
+            {interests.map((i) => {
+              const active = selectedInterests.includes(i);
+              return (
+                <button
+                  key={i}
+                  onClick={() => toggleInterest(i)}
+                  className={`rounded-full px-3 py-1.5 text-xs font-medium backdrop-blur-md transition ${
+                    active
+                      ? "bg-white/90 text-black"
+                      : "border border-white/15 bg-white/10 text-white/80 hover:bg-white/20"
+                  }`}
+                >
+                  {i}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       <div className="mb-4 flex items-center gap-2 text-xs uppercase tracking-widest text-white/60">
         <TrendingUp className="h-3.5 w-3.5" /> Trending communities
       </div>
@@ -42,7 +182,10 @@ function SearchPage() {
             key={c.name}
             className="rounded-2xl border border-white/15 bg-white/10 p-4 text-left backdrop-blur-xl transition hover:bg-white/15"
           >
-            <p className="text-sm font-semibold">{c.name}</p>
+            <p className="flex items-center gap-1 text-sm font-semibold">
+              {c.name}
+              {c.verified && <BadgeCheck className="h-4 w-4 fill-sky-400 text-white" />}
+            </p>
             <p className="mt-0.5 text-xs text-white/60">#{c.tag}</p>
             <div className="mt-3 flex items-center gap-1.5 text-xs text-white/70">
               <Users className="h-3 w-3" /> {c.members}
