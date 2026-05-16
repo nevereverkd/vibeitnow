@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Search as SearchIcon, TrendingUp, Users, SlidersHorizontal, BadgeCheck } from "lucide-react";
+import { Search as SearchIcon, TrendingUp, Users, SlidersHorizontal, BadgeCheck, RotateCcw, Send, Globe2 } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 import { AppShell } from "../components/AppShell";
 
 export const Route = createFileRoute("/search")({
@@ -19,12 +20,37 @@ const communities = [
 const genders = ["Anyone", "Female", "Male", "Non-binary"] as const;
 const interests = ["Music", "Fitness", "Art", "Startups", "Travel", "Gaming", "Food", "Coding"];
 
+const DEFAULTS = {
+  gender: "Anyone" as (typeof genders)[number],
+  ageRange: [18, 35] as [number, number],
+  distance: 15,
+  matchRate: 60,
+  interests: ["Music"],
+};
+
 function SearchPage() {
-  const [gender, setGender] = useState<(typeof genders)[number]>("Anyone");
-  const [ageRange, setAgeRange] = useState<[number, number]>([18, 35]);
-  const [distance, setDistance] = useState(15);
-  const [matchRate, setMatchRate] = useState(60);
-  const [selectedInterests, setSelectedInterests] = useState<string[]>(["Music"]);
+  const [gender, setGender] = useState<(typeof genders)[number]>(DEFAULTS.gender);
+  const [ageRange, setAgeRange] = useState<[number, number]>(DEFAULTS.ageRange);
+  const [distance, setDistance] = useState(DEFAULTS.distance);
+  const [matchRate, setMatchRate] = useState(DEFAULTS.matchRate);
+  const [selectedInterests, setSelectedInterests] = useState<string[]>(DEFAULTS.interests);
+  const [audience, setAudience] = useState<string>("Everyone");
+
+  const reset = () => {
+    setGender(DEFAULTS.gender);
+    setAgeRange(DEFAULTS.ageRange);
+    setDistance(DEFAULTS.distance);
+    setMatchRate(DEFAULTS.matchRate);
+    setSelectedInterests(DEFAULTS.interests);
+    toast("Filters reset to defaults");
+  };
+
+  const postRequirements = () => {
+    const where = audience === "Everyone" ? "Everyone" : `#${audience}`;
+    toast.success(`Requirements posted to ${where}`, {
+      description: `${gender} · ${ageRange[0]}–${ageRange[1]} · ${distance}km · ${matchRate}%+ match`,
+    });
+  };
 
   const toggleInterest = (i: string) =>
     setSelectedInterests((prev) =>
@@ -55,8 +81,16 @@ function SearchPage() {
           WebkitBackdropFilter: "blur(24px) saturate(180%)",
         }}
       >
-        <div className="mb-4 flex items-center gap-2 text-xs uppercase tracking-widest text-white/70">
-          <SlidersHorizontal className="h-3.5 w-3.5" /> Search requirements
+        <div className="mb-4 flex items-center justify-between gap-2 text-xs uppercase tracking-widest text-white/70">
+          <span className="flex items-center gap-2">
+            <SlidersHorizontal className="h-3.5 w-3.5" /> Search requirements
+          </span>
+          <button
+            onClick={reset}
+            className="flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[10px] font-medium normal-case tracking-normal text-white/80 backdrop-blur-md transition hover:bg-white/20"
+          >
+            <RotateCcw className="h-3 w-3" /> Reset
+          </button>
         </div>
 
         {/* Gender */}
@@ -169,6 +203,46 @@ function SearchPage() {
               );
             })}
           </div>
+        </div>
+
+        {/* Post requirements */}
+        <div className="mt-5 border-t border-white/10 pt-4">
+          <p className="mb-2 text-[11px] uppercase tracking-wider text-white/50">Post to</p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={() => setAudience("Everyone")}
+              className={`flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium backdrop-blur-md transition ${
+                audience === "Everyone"
+                  ? "bg-white/90 text-black"
+                  : "border border-white/15 bg-white/10 text-white/80 hover:bg-white/20"
+              }`}
+            >
+              <Globe2 className="h-3 w-3" /> Everyone
+            </button>
+            {communities.map((c) => {
+              const active = audience === c.name;
+              return (
+                <button
+                  key={c.name}
+                  onClick={() => setAudience(c.name)}
+                  className={`rounded-full px-3 py-1.5 text-xs font-medium backdrop-blur-md transition ${
+                    active
+                      ? "bg-white/90 text-black"
+                      : "border border-white/15 bg-white/10 text-white/80 hover:bg-white/20"
+                  }`}
+                >
+                  #{c.name}
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            onClick={postRequirements}
+            className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-orange-400 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/30 transition hover:opacity-95"
+          >
+            <Send className="h-4 w-4" /> Post requirements
+          </button>
         </div>
       </section>
 
