@@ -1,8 +1,9 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Home, Search, PlusCircle, User } from "lucide-react";
+import { Home, MessageCircle, Search, PlusCircle, User } from "lucide-react";
 
 const tabs = [
   { to: "/", label: "Home", icon: Home },
+  { to: "/chats", label: "Chats", icon: MessageCircle },
   { to: "/search", label: "Search", icon: Search },
   { to: "/new", label: "New", icon: PlusCircle },
   { to: "/profile", label: "Profile", icon: User },
