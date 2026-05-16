@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Heart, MessageCircle, Share2, Plus, Users, Sparkles, Check } from "lucide-react";
+import { Heart, MessageCircle, Share2, Plus, Users, Sparkles, Check, MapPin, Radio, X } from "lucide-react";
+import { toast } from "sonner";
 import { useEffect, useState } from "react";
 import { AppShell } from "../components/AppShell";
 
@@ -110,8 +111,18 @@ function useJoinedCommunities() {
   return { joined, toggle };
 }
 
+const nearbyVibe = {
+  user: "ravi.k",
+  avatar: "from-fuchsia-500 to-orange-400",
+  distance: "0.8 km away",
+  event: "Lo-fi rooftop set @ Skybar",
+  time: "tonight · 9:30 PM",
+  interest: "Lo-fi Loops",
+};
+
 function Home() {
   const { joined, toggle } = useJoinedCommunities();
+  const [nearbyDismissed, setNearbyDismissed] = useState(false);
 
   return (
     <AppShell>
@@ -119,6 +130,71 @@ function Home() {
         <h1 className="text-4xl font-bold tracking-tight">Vibeverse</h1>
         <p className="mt-1 text-sm text-white/60">Match your Vibe</p>
       </header>
+
+      {!nearbyDismissed && (
+        <section className="mb-6">
+          <div
+            className="relative overflow-hidden rounded-3xl border border-white/20 p-4 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.5)]"
+            style={{
+              background:
+                "linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04))",
+              backdropFilter: "blur(28px) saturate(180%)",
+              WebkitBackdropFilter: "blur(28px) saturate(180%)",
+            }}
+          >
+            <div className="pointer-events-none absolute -top-12 -right-10 h-40 w-40 rounded-full bg-fuchsia-500/30 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-16 -left-10 h-40 w-40 rounded-full bg-cyan-400/25 blur-3xl" />
+
+            <div className="relative flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-white/25 bg-white/10 backdrop-blur-md">
+                <Radio className="h-4 w-4 text-white" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2 text-[11px] text-white/70">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2 py-0.5">
+                    <MapPin className="h-3 w-3" /> Nearby vibe
+                  </span>
+                  <span>matches <span className="text-white/90">{nearbyVibe.interest}</span></span>
+                </div>
+                <p className="mt-1.5 text-sm text-white">
+                  <span className="font-semibold">@{nearbyVibe.user}</span>
+                  <span className="text-white/70"> wants to vibe at </span>
+                  <span className="font-semibold">{nearbyVibe.event}</span>
+                </p>
+                <p className="mt-0.5 text-[11px] text-white/60">
+                  {nearbyVibe.time} · {nearbyVibe.distance}
+                </p>
+
+                <div className="mt-3 flex items-center gap-2">
+                  <button
+                    onClick={() => {
+                      toast.success(`You're in! @${nearbyVibe.user} has been notified.`);
+                      setNearbyDismissed(true);
+                    }}
+                    className="rounded-full bg-white/90 px-3 py-1.5 text-[12px] font-semibold text-black backdrop-blur-md transition hover:bg-white"
+                  >
+                    I'm in
+                  </button>
+                  <button
+                    onClick={() => setNearbyDismissed(true)}
+                    className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[12px] font-medium text-white/90 backdrop-blur-md transition hover:bg-white/20"
+                  >
+                    Maybe later
+                  </button>
+                </div>
+              </div>
+
+              <button
+                onClick={() => setNearbyDismissed(true)}
+                aria-label="Dismiss"
+                className="shrink-0 rounded-full p-1 text-white/60 hover:bg-white/10 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="mb-8">
         <div className="mb-3 flex items-center justify-between">
