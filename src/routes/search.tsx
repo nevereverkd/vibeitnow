@@ -18,13 +18,11 @@ const communities = [
 ];
 
 const genders = ["Anyone", "Female", "Male", "Non-binary"] as const;
-const interests = ["Music", "Fitness", "Art", "Startups", "Travel", "Gaming", "Food", "Coding"];
 
 const DEFAULTS = {
   gender: "Anyone" as (typeof genders)[number],
   age: 28,
   distance: 15,
-  matchRate: 60,
   interests: ["Music"],
 };
 
