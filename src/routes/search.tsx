@@ -23,7 +23,7 @@ const DEFAULTS = {
   gender: "Anyone" as (typeof genders)[number],
   age: 28,
   distance: 15,
-  interests: ["Music"],
+  interests: [] as string[],
 };
 
 function SearchPage() {
