@@ -40,7 +40,6 @@ function SearchPage() {
     setGender(DEFAULTS.gender);
     setAge(DEFAULTS.age);
     setDistance(DEFAULTS.distance);
-    setMatchRate(DEFAULTS.matchRate);
     setSelectedInterests(DEFAULTS.interests);
     toast("Filters reset to defaults");
   };
@@ -48,7 +47,7 @@ function SearchPage() {
   const postRequirements = () => {
     const where = audience === "Everyone" ? "Everyone" : `#${audience}`;
     toast.success(`Requirements posted to ${where}`, {
-      description: `${gender} · age ${age} · ${distance}km · ${matchRate}%+ match`,
+      description: `${gender} \u00b7 age ${age} \u00b7 ${distance}km`,
     });
   };
 
