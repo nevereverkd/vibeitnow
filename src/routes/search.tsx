@@ -148,44 +148,21 @@ function SearchPage() {
           />
         </div>
 
-        {/* Match rate */}
-        <div className="mb-4">
-          <div className="mb-2 flex items-center justify-between">
-            <p className="text-[11px] uppercase tracking-wider text-white/50">
-              Interest matching rate
-            </p>
-            <p className="text-xs text-white/80">{matchRate}%+</p>
-          </div>
-          <input
-            type="range"
-            min={0}
-            max={100}
-            value={matchRate}
-            onChange={(e) => setMatchRate(+e.target.value)}
-            className="vibe-range w-full"
-          />
-        </div>
-
-        {/* Interests */}
+        {/* Your own requirements */}
         <div>
-          <p className="mb-2 text-[11px] uppercase tracking-wider text-white/50">Interests</p>
-          <div className="flex flex-wrap gap-2">
-            {interests.map((i) => {
-              const active = selectedInterests.includes(i);
-              return (
-                <button
-                  key={i}
-                  onClick={() => toggleInterest(i)}
-                  className={`rounded-full px-3 py-1.5 text-xs font-medium backdrop-blur-md transition ${
-                    active
-                      ? "bg-white/90 text-black"
-                      : "border border-white/15 bg-white/10 text-white/80 hover:bg-white/20"
-                  }`}
-                >
-                  {i}
-                </button>
-              );
-            })}
+          <p className="mb-2 text-[11px] uppercase tracking-wider text-white/50">Your own requirements</p>
+          <textarea
+            placeholder="What are you looking for? (e.g. someone to hike with, a gym buddy, study partner...)"
+            className="min-h-[80px] w-full rounded-xl border border-white/15 bg-white/10 p-3 text-sm text-white placeholder:text-white/40 backdrop-blur-md focus:border-white/30 focus:outline-none resize-none"
+            value={selectedInterests.join(", ")}
+            onChange={(e) => setSelectedInterests(e.target.value.split(/[,\.]+/).map(s => s.trim()).filter(Boolean))}
+          />
+          <div className="mt-2 flex flex-wrap gap-2">
+            {selectedInterests.length > 0 ? selectedInterests.map((i) => (
+              <span key={i} className="rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-black">{i}</span>
+            )) : (
+              <span className="text-xs text-white/40 italic">Type your requirements above...</span>
+            )}
           </div>
         </div>
 
