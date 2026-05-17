@@ -32,7 +32,6 @@ function SearchPage() {
   const [gender, setGender] = useState<(typeof genders)[number]>(DEFAULTS.gender);
   const [age, setAge] = useState<number>(DEFAULTS.age);
   const [distance, setDistance] = useState(DEFAULTS.distance);
-  const [matchRate, setMatchRate] = useState(DEFAULTS.matchRate);
   const [selectedInterests, setSelectedInterests] = useState<string[]>(DEFAULTS.interests);
   const [audience, setAudience] = useState<string>("Everyone");
 
@@ -51,10 +50,6 @@ function SearchPage() {
     });
   };
 
-  const toggleInterest = (i: string) =>
-    setSelectedInterests((prev) =>
-      prev.includes(i) ? prev.filter((x) => x !== i) : [...prev, i],
-    );
 
   return (
     <AppShell>
