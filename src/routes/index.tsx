@@ -137,13 +137,7 @@ function Home() {
       {!nearbyDismissed && (
         <section className="mb-6">
           <div
-            className="relative overflow-hidden rounded-3xl border border-white/20 p-4 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.5)]"
-            style={{
-              background:
-                "linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04))",
-              backdropFilter: "blur(28px) saturate(180%)",
-              WebkitBackdropFilter: "blur(28px) saturate(180%)",
-            }}
+            className="relative overflow-hidden rounded-3xl border border-white/20 bg-white/10 p-4 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.5)] backdrop-blur-2xl"
           >
             <div className="pointer-events-none absolute -top-12 -right-10 h-40 w-40 rounded-full bg-fuchsia-500/30 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-16 -left-10 h-40 w-40 rounded-full bg-cyan-400/25 blur-3xl" />
@@ -211,7 +205,7 @@ function Home() {
             return (
               <div
                 key={c.name}
-                className={`flex min-w-[240px] max-w-[260px] shrink-0 flex-col rounded-2xl border border-white/15 bg-gradient-to-br ${c.gradient} p-4 backdrop-blur-xl`}
+                className="flex min-w-[240px] max-w-[260px] shrink-0 flex-col rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-xl"
               >
                 <div className="flex items-center gap-2">
                   <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 backdrop-blur-md">
@@ -267,7 +261,7 @@ function Home() {
         {posts.map((p) => (
           <article
             key={p.user}
-            className={`rounded-3xl border border-white/15 bg-gradient-to-br ${p.gradient} p-5 backdrop-blur-xl`}
+            className="rounded-3xl border border-white/15 bg-white/10 p-5 backdrop-blur-xl"
           >
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-full bg-white/30 backdrop-blur-md" />

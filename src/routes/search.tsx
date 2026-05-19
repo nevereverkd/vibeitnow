@@ -66,13 +66,7 @@ function SearchPage() {
       </div>
 
       {/* Search requirements / filters */}
-      <section
-        className="mb-6 rounded-3xl border border-white/15 p-4 backdrop-blur-2xl"
-        style={{
-          background: "linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04))",
-          WebkitBackdropFilter: "blur(24px) saturate(180%)",
-        }}
-      >
+      <section className="mb-6 rounded-3xl border border-white/15 bg-white/10 p-4 backdrop-blur-2xl">
         <div className="mb-4 flex items-center justify-between gap-2 text-xs uppercase tracking-widest text-white/70">
           <span className="flex items-center gap-2">
             <SlidersHorizontal className="h-3.5 w-3.5" /> Search requirements
@@ -192,7 +186,7 @@ function SearchPage() {
 
           <button
             onClick={postRequirements}
-            className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-fuchsia-500 to-orange-400 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-fuchsia-500/30 transition hover:opacity-95"
+            className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/30 transition hover:bg-primary/90"
           >
             <Send className="h-4 w-4" /> Post requirements
           </button>
