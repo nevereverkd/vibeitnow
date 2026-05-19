@@ -137,7 +137,7 @@ function Home() {
       {!nearbyDismissed && (
         <section className="mb-6">
           <div
-            className="relative overflow-hidden rounded-3xl border border-white/20 bg-white/10 p-4 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.5)] backdrop-blur-2xl"
+            className="liquid-glass relative overflow-hidden rounded-3xl p-4"
           >
             <div className="pointer-events-none absolute -top-12 -right-10 h-40 w-40 rounded-full bg-fuchsia-500/30 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-16 -left-10 h-40 w-40 rounded-full bg-cyan-400/25 blur-3xl" />
