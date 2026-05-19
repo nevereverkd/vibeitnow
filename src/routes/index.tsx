@@ -205,7 +205,7 @@ function Home() {
             return (
               <div
                 key={c.name}
-                className="flex min-w-[240px] max-w-[260px] shrink-0 flex-col rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-xl"
+                className="liquid-glass flex min-w-[240px] max-w-[260px] shrink-0 flex-col rounded-2xl p-4"
               >
                 <div className="flex items-center gap-2">
                   <div className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 backdrop-blur-md">
