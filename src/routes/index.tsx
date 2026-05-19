@@ -261,7 +261,7 @@ function Home() {
         {posts.map((p) => (
           <article
             key={p.user}
-            className="rounded-3xl border border-white/15 bg-white/10 p-5 backdrop-blur-xl"
+            className="liquid-glass rounded-3xl p-5"
           >
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-full bg-white/30 backdrop-blur-md" />
