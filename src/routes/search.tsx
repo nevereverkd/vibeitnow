@@ -66,13 +66,7 @@ function SearchPage() {
       </div>
 
       {/* Search requirements / filters */}
-      <section
-        className="mb-6 rounded-3xl border border-white/15 p-4 backdrop-blur-2xl"
-        style={{
-          background: "linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04))",
-          WebkitBackdropFilter: "blur(24px) saturate(180%)",
-        }}
-      >
+      <section className="mb-6 rounded-3xl border border-white/15 bg-white/10 p-4 backdrop-blur-2xl">
         <div className="mb-4 flex items-center justify-between gap-2 text-xs uppercase tracking-widest text-white/70">
           <span className="flex items-center gap-2">
             <SlidersHorizontal className="h-3.5 w-3.5" /> Search requirements
